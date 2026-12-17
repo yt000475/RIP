@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>能源告別式 ENERGY FUNERAL — 電力篇</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 復古明體、打字機字體、手寫體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Special+Elite&family=IBM+Plex+Mono:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-cream: #f1e6cf;
+      --paper-aged: #e2d1ad;
+      --ink-black: #171513;
+      --noir-bg: #121110;
+      --riso-red: #c93326;
+      --riso-yellow: #f2b705;
+      --riso-teal: #1d5c63;
+      --tape-color: rgba(235, 224, 190, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--noir-bg);
+      color: var(--paper-cream);
+      font-family: 'Noto Serif TC', serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* 孔版印刷與復古顆粒濾鏡 */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.14;
+      background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px),
+                        radial-gradient(rgba(0,0,0,0.8) 0.5px, transparent 0.5px);
+      background-size: 6px 6px;
+      background-position: 0 0, 3px 3px;
+      mix-blend-mode: overlay;
+    }
+
+    .halftone-bg {
+      background-image: radial-gradient(rgba(23, 21, 19, 0.18) 1px, transparent 0);
+      background-size: 8px 8px;
+    }
+
+    .font-mono-type {
+      font-family: 'Special Elite', 'IBM Plex Mono', monospace;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', 'Noto Serif TC', cursive;
+    }
+
+    /* 復古紙張質感 */
+    .paper-sheet {
+      background-color: var(--paper-cream);
+      color: var(--ink-black);
+      background-image:
+        linear-gradient(90deg, rgba(160,130,90,0.06) 1px, transparent 1px),
+        linear-gradient(rgba(160,130,90,0.06) 1px, transparent 1px),
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.45), transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(120,90,50,0.18), transparent 60%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65), inset 0 0 40px rgba(100,75,40,0.18);
+      position: relative;
+    }
+
+    /* 紙膠帶效果 */
+    .masking-tape {
+      position: absolute;
+      width: 110px;
+      height: 28px;
+      background: var(--tape-color);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      border-left: 2px dashed rgba(0,0,0,0.08);
+      border-right: 2px dashed rgba(0,0,0,0.08);
+      backdrop-filter: blur(1px);
+      z-index: 20;
+    }
+
+    /* 撕紙鋸齒邊緣 */
+    .torn-top {
+      clip-path: polygon(
+        0% 12px, 4% 2px, 9% 14px, 15% 4px, 21% 13px, 27% 3px, 34% 12px,
+        40% 2px, 46% 14px, 53% 4px, 60% 13px, 67% 2px, 74% 12px, 81% 3px,
+        88% 14px, 94% 4px, 100% 11px, 100% 100%, 0% 100%
+      );
+    }
+
+    /* 紅色印章效果 */
+    .stamp {
+      border: 4px solid var(--riso-red);
+      color: var(--riso-red);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      display: inline-block;
+      transform: rotate(-12deg);
+      opacity: 0.88;
+      box-shadow: inset 0 0 0 2px var(--riso-red);
+      mix-blend-mode: multiply;
+    }
+
+    .stamp-animate {
+      animation: stampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes stampSlam {
+      0% { transform: scale(2.8) rotate(-28deg); opacity: 0; }
+      70% { transform: scale(0.92) rotate(-10deg); opacity: 0.95; }
+      100% { transform: scale(1) rotate(-12deg); opacity: 0.9; }
+    }
+
+    /* 打字機游標 */
+    .cursor-blink::after {
+      content: '█';
+      color: var(--riso-red);
+      margin-left: 4px;
+      animation: blink 0.9s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to { opacity: 0; }
+    }
+
+    /* 翻頁轉場 */
+    .act-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .act-section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 案發現場熱點 */
+    .crime-hotspot {
+      position: absolute;
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      z-index: 15;
+    }
+
+    .crime-hotspot:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 14px rgba(242, 183, 5, 0.85));
+    }
+
+    .hotspot-pulse {
+      animation: pulseRing 2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(242, 183, 5, 0.75); }
+      70% { box-shadow: 0 0 0 14px rgba(242, 183, 5, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(242, 183, 5, 0); }
+    }
+
+    /* 放大鏡光暈 */
+    .magnifier-lens {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid rgba(242, 183, 5, 0.65);
+      box-shadow: 0 0 0 9999px rgba(10, 9, 8, 0.58), inset 0 0 28px rgba(242, 183, 5, 0.22);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      transition: opacity 0.2s ease;
+    }
+
+    /* 燭火搖曳動畫 */
+    .candle-flame {
+      transform-origin: bottom center;
+      animation: flicker 1.8s infinite ease-in-out alternate;
+    }
+
+    .candle-flame-slow {
+      transform-origin: bottom center;
+      animation: flicker 2.4s infinite ease-in-out alternate-reverse;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1, 1) rotate(-2deg); opacity: 0.92; }
+      35% { transform: scale(0.92, 1.12) rotate(3deg); opacity: 1; }
+      65% { transform: scale(1.06, 0.95) rotate(-1deg); opacity: 0.86; }
+      100% { transform: scale(0.96, 1.08) rotate(2deg); opacity: 0.96; }
+    }
+
+    /* 手繪紅圈 */
+    .red-circle-highlight {
+      border: 3px solid var(--riso-red);
+      border-radius: 52% 48% 45% 55% / 48% 55% 45% 52%;
+      box-shadow: 2px 1px 0 rgba(201, 51, 38, 0.28);
+    }
+
+    /* 復古按鈕 */
+    .btn-noir {
+      background: var(--ink-black);
+      color: var(--paper-cream);
+      border: 2px solid var(--ink-black);
+      box-shadow: 5px 5px 0 var(--riso-red);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-noir:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--riso-red);
+      background: #25221e;
+    }
+
+    .btn-noir:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 var(--riso-red);
+    }
+
+    .btn-yellow {
+      background: var(--riso-yellow);
+      color: var(--ink-black);
+      border: 2px solid var(--ink-black);
+      box-shadow: 5px 5px 0 var(--ink-black);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-yellow:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--ink-black);
+    }
+
+    /* 拍立得卡片 */
+    .polaroid {
+      background: #faf6ed;
+      color: var(--ink-black);
+      padding: 12px 12px 22px 12px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.55);
+      border: 1px solid rgba(0,0,0,0.12);
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:hover {
+      transform: scale(1.04) rotate(0deg) !important;
+      z-index: 30;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- 全域顆粒濾鏡 -->
+  <div class="grain-overlay"></div>
+
+  <!-- 頂部偵探檔案導覽列 -->
+  <header class="sticky top-0 z-50 bg-[#171513]/95 backdrop-blur border-b-2 border-[#f2b705]/40 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-[#c93326] text-[#f1e6cf] font-black text-sm shadow">
+          ⚡
+        </span>
+        <div>
+          <p class="font-mono-type text-[11px] tracking-[0.2em] text-[#f2b705] leading-none">CASE FILE #001</p>
+          <h1 class="text-sm sm:text-base font-black tracking-wider text-[#f1e6cf]">能源告別式 ENERGY FUNERAL</h1>
+        </div>
+      </div>
+
+      <!-- 六幕進度指示 -->
+      <nav id="progressNav" class="flex items-center gap-1 sm:gap-2 text-[11px] sm:text-xs font-mono-type">
+        <button onclick="goToAct(1)" data-nav="1" class="nav-pill px-2 py-1 rounded border border-[#f1e6cf]/30 text-[#f1e6cf]">I.通知</button>
+        <button onclick="goToAct(2)" data-nav="2" class="nav-pill px-2 py-1 rounded border border-[#f1e6cf]/30 text-[#f1e6cf]/60">II.現場</button>
+        <button onclick="goToAct(3)" data-nav="3" class="nav-pill px-2 py-1 rounded border border-[#f1e6cf]/30 text-[#f1e6cf]/60">III.證據</button>
+        <button onclick="goToAct(4)" data-nav="4" class="nav-pill px-2 py-1 rounded border border-[#f1e6cf]/30 text-[#f1e6cf]/60">IV.真相</button>
+        <button onclick="goToAct(5)" data-nav="5" class="nav-pill px-2 py-1 rounded border border-[#f1e6cf]/30 text-[#f1e6cf]/60">V.告別</button>
+        <button onclick="goToAct(6)" data-nav="6" class="nav-pill px-2 py-1 rounded border border-[#f1e6cf]/30 text-[#f1e6cf]/60">VI.承諾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-6 sm:py-10">
+
+    <!-- ==================== 第一幕：電力死亡通知 ==================== -->
+    <section id="act-1" class="act-section active">
+      <div class="relative max-w-3xl mx-auto paper-sheet torn-top p-6 sm:p-12 rounded-sm">
+        <!-- 紙膠帶裝飾 -->
+        <div class="masking-tape -top-3 left-6 -rotate-6"></div>
+        <div class="masking-tape -top-3 right-8 rotate-12"></div>
+
+        <!-- 報頭 -->
+        <div class="border-b-4 border-double border-[#171513] pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="font-mono-type text-xs tracking-[0.28em] text-[#c93326] font-bold">OFFICIAL OBITUARY & CASE NOTICE</p>
+            <p class="text-xs text-[#171513]/70 mt-1">能源調查局特別公報・機密檔案編號 EF-2026-EL</p>
+          </div>
+          <div class="text-right font-mono-type text-xs text-[#171513]/80">
+            <p>DATE: 2026 / 12 / 17</p>
+            <p>STATUS: <span class="text-[#c93326] font-bold">UNSOLVED</span></p>
+          </div>
+        </div>
+
+        <!-- 標題與印章 -->
+        <div class="relative text-center my-6 sm:my-8">
+          <div class="hidden sm:block absolute -right-2 -top-4 stamp text-sm">
+            極機密 CONFIDENTIAL
+          </div>
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border-2 border-[#171513] bg-[#f2b705] mb-4 shadow-[4px_4px_0_#171513]">
+            <!-- 斷裂閃電 SVG -->
+            <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none" stroke="#171513" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M36 6 L16 34 H30 L26 58 L48 28 H34 L36 6Z" fill="#c93326"/>
+              <line x1="12" y1="52" x2="52" y2="12" stroke="#171513" stroke-width="3" stroke-dasharray="4 4"/>
+            </svg>
+          </div>
+          <h2 class="text-4xl sm:text-6xl font-black tracking-wider text-[#171513] leading-tight">
+            能源告別式
+          </h2>
+          <p class="font-mono-type text-sm sm:text-lg tracking-[0.22em] text-[#1d5c63] font-bold mt-2">
+            電力篇 &nbsp;THE DEATH OF ELECTRICITY
+          </p>
+        </div>
+
+        <!-- 復古黑框訃聞內文 -->
+        <div class="border-4 border-[#171513] p-5 sm:p-8 bg-[#e8d9b8]/60 halftone-bg relative my-6">
+          <div class="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-[#171513]"></div>
+          <div class="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-[#171513]"></div>
+          <div class="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-[#171513]"></div>
+          <div class="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-[#171513]"></div>
+
+          <p id="openingTypewriter" class="text-lg sm:text-2xl leading-relaxed font-bold text-[#171513] min-h-[5.5rem] cursor-blink"></p>
+          <p class="font-hand text-xl sm:text-2xl text-[#c93326] mt-4 text-right -rotate-1">
+            — 偵探留：嫌犯，可能就在你家客廳裡。
+          </p>
+        </div>
+
+        <!-- 按鈕 -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+          <p class="font-mono-type text-xs text-[#171513]/70">
+            * 本案預計花費 2–3 分鐘完成現場勘驗
+          </p>
+          <button onclick="startInvestigation()" class="btn-noir px-8 py-4 rounded-sm text-lg font-black tracking-widest flex items-center gap-3 w-full sm:w-auto justify-center">
+            <span>展開調查</span>
+            <span class="font-mono-type text-sm">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第二幕：案發現場 ==================== -->
+    <section id="act-2" class="act-section">
+      <div class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <p class="font-mono-type text-xs text-[#f2b705] tracking-[0.25em]">ACT II — THE CRIME SCENE</p>
+          <h2 class="text-2xl sm:text-4xl font-black text-[#f1e6cf]">案發現場：深夜客廳</h2>
+          <p class="text-sm sm:text-base text-[#f1e6cf]/80 mt-1">移動放大鏡探索夜晚的房間，點擊發光的 <span class="text-[#f2b705] font-bold">7 個嫌疑物件</span>，誠實回答偵探的提問。</p>
+        </div>
+        <div class="flex items-center gap-3 bg-[#1d5c63] border-2 border-[#f1e6cf] px-4 py-2 rounded-sm shadow-[4px_4px_0_#000]">
+          <span class="font-mono-type text-xs">勘驗進度</span>
+          <span id="sceneProgressText" class="font-mono-type text-lg font-bold text-[#f2b705]">0 / 7</span>
+        </div>
+      </div>
+
+      <!-- 互動場景畫布 -->
+      <div id="crimeSceneContainer" class="relative w-full aspect-[16/10] sm:aspect-[16/9] min-h-[380px] rounded-sm border-4 border-[#f1e6cf] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] bg-[#0f1318] select-none">
+        <!-- 放大鏡光暈 -->
+        <div id="magnifierLens" class="magnifier-lens opacity-0 hidden sm:block"></div>
+
+        <!-- SVG 復古剪紙拼貼夜間客廳背景 -->
+        <svg viewBox="0 0 1000 560" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+          <!-- 牆面 -->
+          <rect x="0" y="0" width="1000" height="400" fill="#18222c"/>
+          <!-- 斜切探照光束 -->
+          <polygon points="480,0 240,560 760,560" fill="#f2b705" opacity="0.06"/>
+          <!-- 地板 -->
+          <rect x="0" y="400" width="1000" height="160" fill="#2b211a"/>
+          <line x1="0" y1="400" x2="1000" y2="400" stroke="#120e0b" stroke-width="4"/>
+          <!-- 窗戶與月光 -->
+          <rect x="80" y="75" width="170" height="180" fill="#0d1724" stroke="#e2d1ad" stroke-width="6"/>
+          <line x1="165" y1="75" x2="165" y2="255" stroke="#e2d1ad" stroke-width="4"/>
+          <line x1="80" y1="165" x2="250" y2="165" stroke="#e2d1ad" stroke-width="4"/>
+          <circle cx="130" cy="120" r="22" fill="#f2b705" opacity="0.85"/>
+          <!-- 桌與電視櫃 -->
+          <rect x="330" y="325" width="230" height="12" fill="#5e4332" stroke="#120e0b" stroke-width="3"/>
+          <rect x="350" y="337" width="14" height="80" fill="#3f2d21"/>
+          <rect x="526" y="337" width="14" height="80" fill="#3f2d21"/>
+          <!-- 牆上撕紙裝飾 -->
+          <rect x="310" y="95" width="90" height="65" fill="#e2d1ad" opacity="0.16" transform="rotate(-4 355 127)"/>
+        </svg>
+
+        <!-- 7 個互動熱點 -->
+        <!-- 1. 電燈 -->
+        <button onclick="openQuestion('lamp')" id="hs-lamp" class="crime-hotspot top-[5%] left-[44%]" aria-label="檢查電燈">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#f2b705]/25 border-2 border-[#f2b705] hotspot-pulse flex flex-col items-center justify-center">
+            <span class="text-2xl sm:text-3xl">💡</span>
+            <span class="text-[10px] font-bold bg-[#171513] px-1.5 rounded text-[#f2b705] mt-0.5">電燈</span>
+          </div>
+        </button>
+
+        <!-- 2. 冷氣 -->
+        <button onclick="openQuestion('ac')" id="hs-ac" class="crime-hotspot top-[14%] right-[14%]" aria-label="檢查冷氣">
+          <div class="w-20 h-14 sm:w-24 sm:h-16 rounded-md bg-[#1d5c63]/40 border-2 border-[#f2b705] hotspot-pulse flex flex-col items-center justify-center">
+            <span class="text-xl sm:text-2xl">❄️</span>
+            <span class="text-[10px] font-bold bg-[#171513] px-1.5 rounded text-[#f2b705]">冷氣</span>
+          </div>
+        </button>
+
+        <!-- 3. 電腦 -->
+        <button onclick="openQuestion('pc')" id="hs-pc" class="crime-hotspot top-[46%] left-[37%]" aria-label="檢查電腦">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-md bg-[#1d5c63]/35 border-2 border-[#f2b705] hotspot-pulse flex flex-col items-center justify-center">
+            <span class="text-2xl sm:text-3xl">💻</span>
+            <span class="text-[10px] font-bold bg-[#171513] px-1.5 rounded text-[#f2b705] mt-0.5">電腦</span>
+          </div>
+        </button>
+
+        <!-- 4. 電視 -->
+        <button onclick="openQuestion('tv')" id="hs-tv" class="crime-hotspot top-[42%] right-[30%]" aria-label="檢查電視">
+          <div class="w-18 h-16 sm:w-22 sm:h-20 px-2 rounded-md bg-[#c93326]/25 border-2 border-[#f2b705] hotspot-pulse flex flex-col items-center justify-center">
+            <span class="text-2xl sm:text-3xl">📺</span>
+            <span class="text-[10px] font-bold bg-[#171513] px-1.5 rounded text-[#f2b705] mt-0.5">電視</span>
+          </div>
+        </button>
+
+        <!-- 5. 冰箱 -->
+        <button onclick="openQuestion('fridge')" id="hs-fridge" class="crime-hotspot bottom-[18%] right-[6%]" aria-label="檢查冰箱">
+          <div class="w-16 h-24 sm:w-20 sm:h-28 rounded-md bg-[#e2d1ad]/25 border-2 border-[#f2b705] hotspot-pulse flex flex-col items-center justify-center">
+            <span class="text-2xl sm:text-3xl">🧊</span>
+            <span class="text-[10px] font-bold bg-[#171513] px-1.5 rounded text-[#f2b705] mt-1">冰箱</span>
+          </div>
+        </button>
+
+        <!-- 6. 延長線 -->
+        <button onclick="openQuestion('powerstrip')" id="hs-powerstrip" class="crime-hotspot bottom-[6%] left-[26%]" aria-label="檢查延長線">
+          <div class="w-20 h-14 sm:w-24 sm:h-16 rounded-md bg-[#c93326]/30 border-2 border-[#f2b705] hotspot-pulse flex flex-col items-center justify-center">
+            <span class="text-xl sm:text-2xl">🔌</span>
+            <span class="text-[10px] font-bold bg-[#171513] px-1.5 rounded text-[#f2b705]">延長線</span>
+          </div>
+        </button>
+
+        <!-- 7. 充電器 -->
+        <button onclick="openQuestion('charger')" id="hs-charger" class="crime-hotspot bottom-[10%] left-[52%]" aria-label="檢查充電器">
+          <div class="w-16 h-14 sm:w-20 sm:h-16 rounded-md bg-[#f2b705]/25 border-2 border-[#f2b705] hotspot-pulse flex flex-col items-center justify-center">
+            <span class="text-xl sm:text-2xl">🔋</span>
+            <span class="text-[10px] font-bold bg-[#171513] px-1.5 rounded text-[#f2b705]">充電器</span>
+          </div>
+        </button>
+
+        <!-- 偵探即時旁白條 -->
+        <div class="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-md bg-[#171513]/92 border-l-4 border-[#c93326] px-4 py-2.5 text-xs sm:text-sm text-[#f1e6cf] z-20 pointer-events-none">
+          <span class="text-[#f2b705] font-bold">偵探筆記：</span>
+          <span id="detectiveSceneTip">每一個發光的家電都可能藏著電力失蹤的線索。點進去問個清楚。</span>
+        </div>
+      </div>
+
+      <!-- 底部前往證據牆按鈕 -->
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs sm:text-sm text-[#f1e6cf]/70">提示：完成至少 3 項勘驗即可前往證據牆（建議全部 7 項都完成以獲得完整報告）。</p>
+        <button id="toEvidenceBtn" onclick="goToAct(3)" class="btn-yellow px-7 py-3 rounded-sm font-black tracking-widest text-base w-full sm:w-auto disabled:opacity-40" disabled>
+          整理證據牆 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 第三幕：證據蒐集 ==================== -->
+    <section id="act-3" class="act-section">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <p class="font-mono-type text-xs text-[#c93326] font-bold tracking-[0.25em]">ACT III — EVIDENCE BOARD</p>
+          <h2 class="text-2xl sm:text-4xl font-black text-[#f1e6cf]">偵探證據牆</h2>
+          <p class="text-sm sm:text-base text-[#f1e6cf]/80 mt-1">所有被我們揪出來的耗電嫌疑行為，都已經釘在這面牆上並以紅線串聯。</p>
+        </div>
+        <div class="bg-[#c93326] text-[#f1e6cf] px-4 py-2 rounded-sm font-mono-type text-xs sm:text-sm font-bold shadow-[4px_4px_0_#000]">
+          已鎖定證物：<span id="evidenceCountBadge">0</span> 件
+        </div>
+      </div>
+
+      <!-- 軟木塞證據牆 -->
+      <div id="evidenceBoard" class="relative min-h-[380px] rounded-sm border-4 border-[#3a2a1d] bg-[#2a1f16] p-6 sm:p-10 shadow-[inset_0_0_60px_rgba(0,0,0,0.85)] overflow-hidden">
+        <!-- SVG 紅色連線層 -->
+        <svg id="redStringSvg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+        <!-- 拍立得證據卡容器 -->
+        <div id="evidenceGrid" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <button onclick="goToAct(2)" class="px-6 py-3 rounded-sm border-2 border-[#f1e6cf]/50 text-[#f1e6cf] font-bold hover:bg-[#f1e6cf]/10 w-full sm:w-auto">
+          ← 返回案發現場
+        </button>
+        <button onclick="goToAct(4)" class="btn-noir px-8 py-3.5 rounded-sm font-black tracking-widest text-base w-full sm:w-auto">
+          偵探揭曉真相 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 第四幕：偵探揭曉真相 ==================== -->
+    <section id="act-4" class="act-section">
+      <div class="max-w-4xl mx-auto paper-sheet p-6 sm:p-10 rounded-sm">
+        <div class="masking-tape -top-3 left-10 -rotate-3"></div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-[#171513] pb-4 mb-6">
+          <div>
+            <p class="font-mono-type text-xs text-[#c93326] font-bold tracking-[0.22em]">ACT IV — CASE REPORT</p>
+            <h2 class="text-2xl sm:text-4xl font-black text-[#171513]">偵探揭曉真相</h2>
+          </div>
+          <div id="caseClosedStamp" class="stamp text-sm sm:text-base self-start sm:self-center">
+            結案 CASE CLOSED
+          </div>
+        </div>
+
+        <div id="truthSummaryBox" class="mb-6 p-4 sm:p-5 bg-[#171513] text-[#f1e6cf] rounded-sm border-l-8 border-[#f2b705]"></div>
+
+        <!-- 逐項分析清單 -->
+        <div id="truthAnalysisList" class="space-y-4"></div>
+
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-[#171513]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="font-hand text-xl text-[#c93326]">「真相大白之後，我們該替這些消逝的電力，辦一場體面的告別式。」</p>
+          <button onclick="goToAct(5)" class="btn-noir px-8 py-3.5 rounded-sm font-black tracking-widest w-full sm:w-auto">
+            前往電力告別式 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第五幕：電力告別式 ==================== -->
+    <section id="act-5" class="act-section">
+      <div class="max-w-4xl mx-auto bg-[#0f0e0d] border-4 border-[#f1e6cf]/25 rounded-sm p-6 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.9)] relative overflow-hidden">
+        <div class="text-center mb-6">
+          <p class="font-mono-type text-xs text-[#f2b705] tracking-[0.3em]">ACT V — THE FUNERAL</p>
+          <h2 class="text-3xl sm:text-5xl font-black text-[#f1e6cf] mt-1">電力告別式</h2>
+        </div>
+
+        <!-- 告別式復古插畫區 -->
+        <div class="relative max-w-2xl mx-auto my-6">
+          <svg viewBox="0 0 600 320" class="w-full h-auto drop-shadow-2xl">
+            <!-- 背景微光 -->
+            <ellipse cx="300" cy="180" rx="220" ry="110" fill="#f2b705" opacity="0.08"/>
+            <!-- 地面 -->
+            <ellipse cx="300" cy="278" rx="240" ry="26" fill="#2a241f"/>
+            <!-- 散落的電費帳單 -->
+            <rect x="78" y="254" width="66" height="36" fill="#e2d1ad" transform="rotate(-14 110 270)" stroke="#171513" stroke-width="2"/>
+            <line x1="88" y1="264" x2="128" y2="255" stroke="#c93326" stroke-width="2"/>
+            <rect x="448" y="258" width="70" height="38" fill="#e2d1ad" transform="rotate(11 483 275)" stroke="#171513" stroke-width="2"/>
+            <line x1="458" y1="270" x2="504" y2="278" stroke="#171513" stroke-width="2"/>
+
+            <!-- 墓碑 -->
+            <path d="M210 270 L210 115 C210 55, 390 55, 390 115 L390 270 Z" fill="#6f6a61" stroke="#171513" stroke-width="5"/>
+            <path d="M222 270 L222 120 C222 72, 378 72, 378 120 L378 270 Z" fill="#827c72"/>
+            <!-- 墓碑裂痕與閃電 -->
+            <path d="M302 92 L286 122 H300 L294 148 L316 116 H302 Z" fill="#f2b705" stroke="#171513" stroke-width="2"/>
+            <text x="300" y="182" text-anchor="middle" fill="#171513" font-family="Special Elite, serif" font-size="34" font-weight="bold">R.I.P.</text>
+            <text x="300" y="210" text-anchor="middle" fill="#171513" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="bold">WASTED</text>
+            <text x="300" y="229" text-anchor="middle" fill="#171513" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="bold">ELECTRICITY</text>
+
+            <!-- 左側蠟燭 -->
+            <rect x="148" y="206" width="22" height="62" rx="3" fill="#f1e6cf" stroke="#171513" stroke-width="2"/>
+            <path class="candle-flame" d="M159 170 C148 188, 152 204, 159 204 C166 204, 170 188, 159 170 Z" fill="#f2b705"/>
+            <path class="candle-flame" d="M159 182 C154 192, 156 200, 159 200 C162 200, 164 192, 159 182 Z" fill="#c93326"/>
+
+            <!-- 右側蠟燭 -->
+            <rect x="428" y="198" width="24" height="70" rx="3" fill="#f1e6cf" stroke="#171513" stroke-width="2"/>
+            <path class="candle-flame-slow" d="M440 160 C429 179, 433 196, 440 196 C447 196, 451 179, 440 160 Z" fill="#f2b705"/>
+            <path class="candle-flame-slow" d="M440 172 C435 182, 437 191, 440 191 C443 191, 445 182, 440 172 Z" fill="#c93326"/>
+
+            <!-- 花束 -->
+            <g transform="translate(260, 238)">
+              <circle cx="15" cy="18" r="10" fill="#c93326"/>
+              <circle cx="38" cy="10" r="11" fill="#f2b705"/>
+              <circle cx="62" cy="19" r="10" fill="#e2d1ad"/>
+              <path d="M15 26 Q38 44 62 26" stroke="#1d5c63" stroke-width="6" fill="none"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 客製化電力悼念詞 -->
+        <div class="max-w-2xl mx-auto paper-sheet p-6 sm:p-8 rounded-sm border-2 border-[#f2b705]/40">
+          <p class="font-mono-type text-xs text-[#c93326] font-bold tracking-[0.2em] mb-3 text-center">EULOGY — 電力悼念詞</p>
+          <p id="eulogyText" class="text-base sm:text-lg leading-loose text-[#171513] font-medium"></p>
+          <p class="text-right font-hand text-xl text-[#1d5c63] mt-4">— 謹代表曾經亮起、卻沒被好好珍惜的每一度電</p>
+        </div>
+
+        <div class="mt-8 text-center">
+          <button onclick="goToAct(6)" class="btn-yellow px-8 py-4 rounded-sm font-black tracking-widest text-base sm:text-lg">
+            讓悲劇不再重演 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第六幕：讓悲劇不再重演 ==================== -->
+    <section id="act-6" class="act-section">
+      <div class="max-w-4xl mx-auto paper-sheet p-6 sm:p-10 rounded-sm">
+        <div class="masking-tape -top-3 right-12 rotate-6"></div>
+        <div class="text-center border-b-4 border-double border-[#171513] pb-5 mb-6">
+          <p class="font-mono-type text-xs text-[#1d5c63] font-bold tracking-[0.26em]">ACT VI — THE PLEDGE</p>
+          <h2 class="text-2xl sm:text-4xl font-black text-[#171513] mt-1">讓悲劇不再重演</h2>
+          <p class="text-sm sm:text-base text-[#171513]/80 mt-2">勾選你願意從今天開始實踐的節能行動，立下屬於你的節能承諾。</p>
+        </div>
+
+        <!-- 節能行動勾選清單 -->
+        <div id="pledgeList" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8"></div>
+
+        <!-- 承諾回饋訊息框（不使用 alert） -->
+        <div id="pledgeResult" class="hidden mb-6 p-5 bg-[#1d5c63] text-[#f1e6cf] rounded-sm border-2 border-[#171513] shadow-[5px_5px_0_#171513]"></div>
+
+        <!-- 結尾文案 -->
+        <div class="text-center my-8 px-4">
+          <p class="text-xl sm:text-2xl font-black text-[#171513] leading-relaxed">
+            「我們無法取回已經浪費的電力，<br class="hidden sm:inline" />但可以決定下一度電如何被使用。」
+          </p>
+        </div>
+
+        <!-- 按鈕 -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="submitPledge()" class="btn-noir px-8 py-4 rounded-sm font-black tracking-widest text-base w-full sm:w-auto">
+            立下節能承諾
+          </button>
+          <button onclick="restartInvestigation()" class="px-8 py-4 rounded-sm border-2 border-[#171513] font-black text-[#171513] hover:bg-[#171513]/10 w-full sm:w-auto">
+            重新調查
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 案件提問 Modal -->
+  <div id="questionModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="relative max-w-lg w-full paper-sheet p-6 sm:p-8 rounded-sm border-4 border-[#171513]">
+      <div class="masking-tape -top-3 left-6 -rotate-3"></div>
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex items-center gap-3">
+          <span id="modalIcon" class="text-4xl"></span>
+          <div>
+            <p class="font-mono-type text-[11px] text-[#c93326] font-bold tracking-widest">SUSPECT QUESTIONING</p>
+            <h3 id="modalTitle" class="text-xl font-black text-[#171513]"></h3>
+          </div>
+        </div>
+        <button onclick="closeQuestionModal()" class="text-[#171513] font-black text-xl px-2 hover:text-[#c93326]">✕</button>
+      </div>
+
+      <p id="modalQuestion" class="text-lg font-bold text-[#171513] leading-relaxed mb-6"></p>
+
+      <div id="modalOptions" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[#f1e6cf]/15 py-5 px-4 text-center text-xs font-mono-type text-[#f1e6cf]/50">
+    ENERGY FUNERAL © 2026 — 能源告別式：第一章「電力篇」｜互動式敘事與能源教育企劃
+  </footer>
+
+  <script>
+    // 案件資料定義（7 個居家耗電嫌疑物件）
+    const ITEMS = [
+      {
+        id: 'lamp',
+        name: '電燈',
+        icon: '💡',
+        billTag: 'NT$ +240 / 月',
+        question: '離開房間時，你是否常常忘記關燈？',
+        options: [
+          { label: '經常忘記，常讓燈空照著牆壁', waste: true, note: '無人照明是最經典的「孤兒電力」，燈泡比你更準時上班。' },
+          { label: '偶爾忘記，想起來才會去關', waste: true, note: '每一次短暫遺忘，都在默默為電費帳單添上一筆小費。' },
+          { label: '都會隨手關燈，絕不留戀', waste: false, note: '偵探點頭認可：這盞燈今晚沒有嫌疑。' }
+        ],
+        why: '照明設備即使單顆功率不高，但長時間空轉累積的度數驚人。若仍使用舊式鹵素燈或日光燈，更會產生多餘廢熱。',
+        impact: '每多開一小時不必要的燈，就增加發電端燃煤與碳排放的負擔。',
+        tip: '隨手關燈，並將家中燈具汰換為 LED 燈泡，可節省約 50% 以上照明用電。'
+      },
+      {
+        id: 'ac',
+        name: '冷氣',
+        icon: '❄️',
+        billTag: 'NT$ +980 / 月',
+        question: '夏天開冷氣時，你是否習慣將溫度設定得很低（例如 22°C 以下）？',
+        options: [
+          { label: '是，越冷越像在北極越舒服', waste: true, note: '偵探提醒：冷氣壓縮機正在為你的「北極夢」過勞加班。' },
+          { label: '差不多 23–25°C 左右', waste: true, note: '雖然不算極端，但每調低 1°C 都會讓耗電明顯上升。' },
+          { label: '通常設定 26–28°C 並搭配電風扇', waste: false, note: '標準的節能老手！偵探在筆記上打了個勾。' }
+        ],
+        why: '冷氣是居家耗電大宗，溫度每調低 1°C，冷氣壓縮機的耗電量就會增加約 6%～10%。',
+        impact: '夏季尖峰用電大多來自空調，過度製冷會加劇電網負荷與都市熱島效應。',
+        tip: '將冷氣設定在 26–28°C 並搭配循環扇或電風扇，體感涼爽度相同但大幅省電。'
+      },
+      {
+        id: 'pc',
+        name: '電腦',
+        icon: '💻',
+        billTag: 'NT$ +310 / 月',
+        question: '電腦長時間不用時（例如去吃飯、追劇、睡覺），是否仍維持開機？',
+        options: [
+          { label: '常常整天不關機，隨時想用就用', waste: true, note: '電腦醒著發呆的時候，電錶也在跟著它一起發抖。' },
+          { label: '短時間不關，偶爾忘記讓它待機到天亮', waste: true, note: '半夜沒有人看螢幕，但風扇依然吹得像偵探電影裡的雨聲。' },
+          { label: '離開超過 30 分鐘就會休眠或關機', waste: false, note: '非常乾淨俐落的習慣，沒有留下多餘的電力指紋。' }
+        ],
+        why: '桌上型電腦與螢幕在待機或閒置狀態下，依然持續消耗數十至上百瓦電力。',
+        impact: '一整年下來，長時間不關機的電腦可能平白消耗數百度電力。',
+        tip: '設定 15 分鐘自動進入睡眠模式，長時間離開則直接關機或關閉螢幕。'
+      },
+      {
+        id: 'tv',
+        name: '電視',
+        icon: '📺',
+        billTag: 'NT$ +180 / 月',
+        question: '沒有在看電視時，你是否會讓電視當成「背景音」開著？',
+        options: [
+          { label: '會，家裡安靜會覺得怪怪的', waste: true, note: '這叫「寂寞稅」——用電費買來的熱鬧背景音。' },
+          { label: '有時滑手機滑著忘記關電視', waste: true, note: '螢幕亮著陪你滑另一塊螢幕，這是一場雙倍耗電的浪漫。' },
+          { label: '看完就關，並順手關掉機上盒', waste: false, note: '做得好，電視沒有被列入本案主要嫌犯。' }
+        ],
+        why: '大型液晶電視與機上盒即使只播放新聞背景音，面板與背光模組仍在全力運轉。',
+        impact: '每天多開 3 小時無人觀看的電視，一年就浪費了相當可觀的電力。',
+        tip: '不看時確實關閉電視；若需要背景陪伴，可使用低耗電的手機音訊或定時關機功能。'
+      },
+      {
+        id: 'fridge',
+        name: '冰箱',
+        icon: '🧊',
+        billTag: 'NT$ +290 / 月',
+        question: '找東西吃時，你是否經常長時間打開冰箱門發呆？',
+        options: [
+          { label: '會，每次開門都在重新認識人生與食材', waste: true, note: '冷氣正在從冰箱門縫逃獄，偵探已經把牠拍進證據照。' },
+          { label: '偶爾塞太滿翻找很久', waste: true, note: '冰箱內部越擁擠，冷空氣循環越差，也越容易開門太久。' },
+          { label: '想好再拿，迅速關門', waste: false, note: '精準俐落！冷空氣乖乖待在裡面。' }
+        ],
+        why: '冰箱是 24 小時全年無休的電器，每次開門冷空氣外洩，壓縮機就必須重新啟動降溫。',
+        impact: '門開太久或塞太滿會縮短壓縮機壽命，並增加全年待機耗電。',
+        tip: '冰箱維持 7–8 分滿最省電，開門前先想好要拿什麼，並定期清理門邊膠條。'
+      },
+      {
+        id: 'powerstrip',
+        name: '延長線',
+        icon: '🔌',
+        billTag: 'NT$ +160 / 月',
+        question: '不使用電器時，你是否習慣讓延長線開關一直開著（待機電力）？',
+        options: [
+          { label: '幾乎從不關延長線的開關', waste: true, note: '偵探稱之為「吸血鬼電力」：沒人在家，牠們還在偷偷喝電。' },
+          { label: '只有出遠門才會關', waste: true, note: '平常的日子裡，那些微亮的紅燈都在默默吃掉度數。' },
+          { label: '睡前會順手切掉獨立開關', waste: false, note: '完美封鎖待機電力，偵探給你一枚榮譽勳章。' }
+        ],
+        why: '電視、音響、微波爐、熱水瓶等電器在插電待機時，仍會消耗約 5%～10% 的居家用電。',
+        impact: '看不見的待機耗電一年累積下來，足夠支應一整個月以上的照明用電。',
+        tip: '使用「附有獨立開關」的延長線，睡前或外出時一鍵切斷不需要的待機電力。'
+      },
+      {
+        id: 'charger',
+        name: '充電器',
+        icon: '🔋',
+        billTag: 'NT$ +110 / 月',
+        question: '手機充飽電後，你是否會把充電器繼續插在插座上？',
+        options: [
+          { label: '永遠插在牆上，拔掉很麻煩', waste: true, note: '空載充電器雖然胃口小，但牠每天 24 小時都在進食。' },
+          { label: '常整晚充電，醒來才拔線', waste: true, note: '長時間過夜充電不只消耗待機電，還可能縮短電池壽命。' },
+          { label: '充飽就會拔掉或關閉插座開關', waste: false, note: '既省電又安全，這顆充電器今天無罪釋放。' }
+        ],
+        why: '充電器內部變壓器只要插在插座上，即使沒接手機，也會產生微弱的空載電流與熱能。',
+        impact: '加上全家人多顆充電器常年不拔，不僅浪費電也增加老舊走火風險。',
+        tip: '養成充飽拔插頭的習慣，或將充電器集中插在可開關的延長線上。'
+      }
+    ];
+
+    // 使用者作答紀錄
+    let userAnswers = {};
+
+    // 打字機動畫（第一幕）
+    const openingText = '我們很遺憾地通知你，一部分的電力，因為不必要的消耗而離開了我們。但究竟是什麼造成了這一切？';
+    let typeIdx = 0;
+
+    function runTypewriter() {
+      const el = document.getElementById('openingTypewriter');
+      if (!el) return;
+      el.textContent = '';
+      typeIdx = 0;
+      const timer = setInterval(() => {
+        el.textContent += openingText.charAt(typeIdx);
+        typeIdx++;
+        if (typeIdx >= openingText.length) {
+          clearInterval(timer);
+        }
+      }, 48);
+    }
+
+    // 切換幕次
+    function goToAct(actNum) {
+      document.querySelectorAll('.act-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`act-${actNum}`);
+      if (target) target.classList.add('active');
+
+      // 更新頂部導覽按鈕樣式
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const n = Number(btn.getAttribute('data-nav'));
+        if (n === actNum) {
+          btn.className = 'nav-pill px-2 py-1 rounded border border-[#f2b705] bg-[#f2b705] text-[#171513] font-bold';
+        } else if (n < actNum) {
+          btn.className = 'nav-pill px-2 py-1 rounded border border-[#f1e6cf]/60 text-[#f1e6cf]';
+        } else {
+          btn.className = 'nav-pill px-2 py-1 rounded border border-[#f1e6cf]/30 text-[#f1e6cf]/60';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (actNum === 3) renderEvidenceBoard();
+      if (actNum === 4) renderTruthReport();
+      if (actNum === 5) renderEulogy();
+      if (actNum === 6) renderPledgeList();
+    }
+
+    function startInvestigation() {
+      goToAct(2);
+    }
+
+    // 放大鏡滑鼠追蹤（第二幕）
+    const scene = document.getElementById('crimeSceneContainer');
+    const lens = document.getElementById('magnifierLens');
+    if (scene && lens) {
+      scene.addEventListener('mousemove', (e) => {
+        const rect = scene.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        lens.style.left = `${x}px`;
+        lens.style.top = `${y}px`;
+        lens.style.opacity = '1';
+      });
+      scene.addEventListener('mouseleave', () => {
+        lens.style.opacity = '0';
+      });
+    }
+
+    // 開啟提問視窗
+    function openQuestion(itemId) {
+      const item = ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById('modalIcon').textContent = item.icon;
+      document.getElementById('modalTitle').textContent = `嫌犯：${item.name}`;
+      document.getElementById('modalQuestion').textContent = item.question;
+
+      const optsEl = document.getElementById('modalOptions');
+      optsEl.innerHTML = '';
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-4 rounded-sm border-2 border-[#171513] bg-[#faf6ed] hover:bg-[#f2b705] transition font-bold text-[#171513] flex items-center justify-between gap-3';
+        btn.innerHTML = `<span>${opt.label}</span><span class="font-mono-type text-xs opacity-70">選擇</span>`;
+        btn.onclick = () => selectAnswer(item, opt);
+        optsEl.appendChild(btn);
+      });
+
+      const modal = document.getElementById('questionModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuestionModal() {
+      const modal = document.getElementById('questionModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 儲存回答並更新案發現場
+    function selectAnswer(item, opt) {
+      userAnswers[item.id] = {
+        ...item,
+        chosenLabel: opt.label,
+        waste: opt.waste,
+        detectiveNote: opt.note
+      };
+
+      // 更新熱點狀態外觀
+      const hs = document.getElementById(`hs-${item.id}`);
+      if (hs) {
+        const inner = hs.querySelector('div');
+        if (inner) {
+          inner.classList.remove('hotspot-pulse');
+          inner.style.borderColor = opt.waste ? '#c93326' : '#2ecc71';
+          inner.style.background = opt.waste ? 'rgba(201, 51, 38, 0.35)' : 'rgba(46, 204, 113, 0.28)';
+        }
+      }
+
+      document.getElementById('detectiveSceneTip').textContent = opt.note;
+      const count = Object.keys(userAnswers).length;
+      document.getElementById('sceneProgressText').textContent = `${count} / 7`;
+      document.getElementById('toEvidenceBtn').disabled = count < 3;
+
+      closeQuestionModal();
+    }
+
+    // 渲染第三幕：偵探證據牆
+    function renderEvidenceBoard() {
+      const grid = document.getElementById('evidenceGrid');
+      grid.innerHTML = '';
+
+      const answers = Object.values(userAnswers);
+      const wasteItems = answers.filter(a => a.waste);
+      const displayList = wasteItems.length > 0 ? wasteItems : answers;
+
+      document.getElementById('evidenceCountBadge').textContent = wasteItems.length;
+
+      const rotations = ['-rotate-2', 'rotate-1', '-rotate-1', 'rotate-2', '-rotate-3', 'rotate-1'];
+
+      displayList.forEach((ev, idx) => {
+        const rot = rotations[idx % rotations.length];
+        const card = document.createElement('div');
+        card.className = `polaroid ${rot} evidence-card`;
+        card.innerHTML = `
+          <div class="w-4 h-4 rounded-full bg-[#c93326] border-2 border-[#171513] absolute -top-2 left-1/2 -translate-x-1/2 shadow"></div>
+          <div class="bg-[#171513] text-[#f1e6cf] h-32 flex flex-col items-center justify-center relative mb-3 overflow-hidden">
+            <span class="text-5xl">${ev.icon}</span>
+            ${ev.waste ? `<span class="absolute top-2 right-2 text-[10px] font-mono-type bg-[#c93326] px-1.5 py-0.5 font-bold">嫌疑成立</span>` : `<span class="absolute top-2 right-2 text-[10px] font-mono-type bg-[#1d5c63] px-1.5 py-0.5 font-bold">無罪</span>`}
+            ${ev.waste ? `<div class="absolute inset-0 m-auto w-24 h-24 red-circle-highlight pointer-events-none"></div>` : ''}
+          </div>
+          <div class="flex items-center justify-between border-b border-[#171513]/20 pb-1 mb-2">
+            <h4 class="font-black text-base">${ev.name}</h4>
+            <span class="font-mono-type text-[11px] font-bold text-[#c93326]">${ev.waste ? ev.billTag : 'NT$ 0'}</span>
+          </div>
+          <p class="text-xs text-[#171513]/80 leading-relaxed mb-2">你的供詞：「${ev.chosenLabel}」</p>
+          <p class="font-hand text-base text-[#1d5c63] leading-tight">${ev.detectiveNote}</p>
+        `;
+        grid.appendChild(card);
+      });
+
+      setTimeout(drawRedStrings, 100);
+    }
+
+    // 繪製證據牆紅色連線
+    function drawRedStrings() {
+      const svg = document.getElementById('redStringSvg');
+      const board = document.getElementById('evidenceBoard');
+      if (!svg || !board) return;
+
+      svg.innerHTML = '';
+      const cards = Array.from(board.querySelectorAll('.evidence-card'));
+      if (cards.length < 2) return;
+
+      const boardRect = board.getBoundingClientRect();
+      for (let i = 0; i < cards.length - 1; i++) {
+        const a = cards[i].getBoundingClientRect();
+        const b = cards[i + 1].getBoundingClientRect();
+        const x1 = a.left - boardRect.left + a.width / 2;
+        const y1 = a.top - boardRect.top + 8;
+        const x2 = b.left - boardRect.left + b.width / 2;
+        const y2 = b.top - boardRect.top + 8;
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+        line.setAttribute('stroke', '#c93326');
+        line.setAttribute('stroke-width', '2.5');
+        line.setAttribute('opacity', '0.85');
+        svg.appendChild(line);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (document.getElementById('act-3').classList.contains('active')) {
+        drawRedStrings();
+      }
+    });
+
+    // 渲染第四幕：偵探揭曉真相
+    function renderTruthReport() {
+      const answers = Object.values(userAnswers);
+      const wasteItems = answers.filter(a => a.waste);
+
+      const stamp = document.getElementById('caseClosedStamp');
+      stamp.classList.remove('stamp-animate');
+      void stamp.offsetWidth;
+      stamp.classList.add('stamp-animate');
+
+      const summaryBox = document.getElementById('truthSummaryBox');
+      if (wasteItems.length === 0) {
+        summaryBox.innerHTML = `<p class="font-bold text-lg text-[#f2b705]">調查結論：模範節能市民！</p><p class="text-sm mt-1 text-[#f1e6cf]/90">偵探翻遍了你家客廳的每一個角落，竟然沒有抓到任何明顯的電力浪費。你已經是電力最值得信賴的守護者。</p>`;
+      } else {
+        summaryBox.innerHTML = `<p class="font-bold text-lg text-[#f2b705]">調查結論：共發現 ${wasteItems.length} 項電力流失熱點</p><p class="text-sm mt-1 text-[#f1e6cf]/90">多數電力不是在一瞬間消失，而是在「忘記關、開太冷、不想拔」的日常小習慣中，靜靜離開了我們。</p>`;
+      }
+
+      const list = document.getElementById('truthAnalysisList');
+      list.innerHTML = '';
+
+      const targetItems = wasteItems.length > 0 ? wasteItems : answers;
+      targetItems.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'p-4 sm:p-5 bg-[#faf6ed] border-2 border-[#171513] rounded-sm shadow-[4px_4px_0_#171513]';
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h4 class="font-black text-lg flex items-center gap-2">${item.icon} ${item.name}</h4>
+            <span class="font-mono-type text-xs font-bold px-2 py-0.5 ${item.waste ? 'bg-[#c93326] text-white' : 'bg-[#1d5c63] text-white'}">
+              ${item.waste ? '造成浪費' : '習慣良好'}
+            </span>
+          </div>
+          <p class="text-sm text-[#171513] mb-2"><strong>為什麼浪費：</strong>${item.why}</p>
+          <p class="text-sm text-[#171513] mb-2"><strong>環境影響：</strong>${item.impact}</p>
+          <p class="text-sm text-[#1d5c63] font-bold"><strong>節電知識：</strong>${item.tip}</p>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // 渲染第五幕：電力悼念詞
+    function renderEulogy() {
+      const answers = Object.values(userAnswers);
+      const wasteNames = answers.filter(a => a.waste).map(a => a.name);
+      const el = document.getElementById('eulogyText');
+
+      if (wasteNames.length === 0) {
+        el.innerHTML = `今天我們聚集於此，不是為了哀悼，而是為了感謝。<br>感謝你在<strong>所有日常細節裡</strong>，都替每一度電找到了存在的價值。願這份溫柔的用電習慣，能繼續照亮更多人的夜晚。`;
+      } else {
+        const joined = wasteNames.join('、');
+        el.innerHTML = `親愛的電力，你曾經勇敢地穿越高壓電纜來到我們家，卻因為我們在 <strong>${joined}</strong> 上的一時疏忽與習以為常，在沒有被真正需要的情況下，悄悄消散在空氣與發熱的變壓器中。<br><br>我們在這裡向你致歉，也向你告別。安息吧，曾經被遺忘的每一度電。`;
+      }
+    }
+
+    // 渲染第六幕：節能承諾清單
+    function renderPledgeList() {
+      const container = document.getElementById('pledgeList');
+      container.innerHTML = '';
+
+      const pledges = [
+        '離開房間隨手關燈，不再讓燈空照牆壁',
+        '冷氣維持 26–28°C 並搭配電風扇使用',
+        '電腦離開超過 30 分鐘就進入休眠或關機',
+        '不看電視時確實關閉，不當背景音',
+        '開冰箱前先想好要拿什麼，快速關門',
+        '睡前關閉延長線開關，切斷待機電力',
+        '手機充飽電後拔除充電器或關閉插座'
+      ];
+
+      pledges.forEach((text, i) => {
+        const label = document.createElement('label');
+        label.className = 'flex items-start gap-3 p-4 rounded-sm border-2 border-[#171513] bg-[#faf6ed] cursor-pointer hover:bg-[#f2b705]/30 transition';
+        label.innerHTML = `
+          <input type="checkbox" class="pledge-check mt-1 w-5 h-5 accent-[#c93326]" value="${text}">
+          <span class="font-bold text-[#171513] text-sm sm:text-base">${text}</span>
+        `;
+        container.appendChild(label);
+      });
+
+      document.getElementById('pledgeResult').classList.add('hidden');
+    }
+
+    function submitPledge() {
+      const checked = document.querySelectorAll('.pledge-check:checked');
+      const resultBox = document.getElementById('pledgeResult');
+      resultBox.classList.remove('hidden');
+
+      if (checked.length === 0) {
+        resultBox.innerHTML = `<p class="font-bold text-[#f2b705]">偵探提醒：</p><p class="text-sm mt-1">請至少勾選一項你願意嘗試的節能行動，哪怕只是從「隨手關燈」開始也很好！</p>`;
+        return;
+      }
+
+      resultBox.innerHTML = `
+        <p class="font-mono-type text-xs text-[#f2b705] tracking-widest">PLEDGE ACCEPTED — 承諾生效</p>
+        <p class="font-black text-lg mt-1">你已立下 ${checked.length} 項節能承諾！</p>
+        <p class="text-sm mt-1 text-[#f1e6cf]/90">從今天起，每一度電都能被溫柔且聰明地使用。謝謝你參與這場《能源告別式》。</p>
+      `;
+    }
+
+    function restartInvestigation() {
+      userAnswers = {};
+      document.getElementById('sceneProgressText').textContent = '0 / 7';
+      document.getElementById('toEvidenceBtn').disabled = true;
+      document.getElementById('detectiveSceneTip').textContent = '每一個發光的家電都可能藏著電力失蹤的線索。點進去問個清楚。';
+
+      ITEMS.forEach(item => {
+        const hs = document.getElementById(`hs-${item.id}`);
+        if (hs) {
+          const inner = hs.querySelector('div');
+          if (inner) {
+            inner.classList.add('hotspot-pulse');
+            inner.style.borderColor = '#f2b705';
+            inner.style.background = '';
+          }
+        }
+      });
+
+      goToAct(1);
+      runTypewriter();
+    }
+
+    // 啟動首頁打字機動畫
+    window.addEventListener('DOMContentLoaded', () => {
+      runTypewriter();
+    });
+  </script>
+</body>
+</html>
